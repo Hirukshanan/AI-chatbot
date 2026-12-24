@@ -1,9 +1,21 @@
-GREETING = "Hello! How can I help you?"
+import random
+
+
+GREETINGS = [
+    "Hello! How can I help you?",
+    "Hi there! What's on your mind?",
+    "Hey! What would you like to talk about?",
+]
+
 RESPONSES = {
-    "hi": GREETING,
-    "hello": GREETING,
-    "hey": GREETING,
-    "how are you": "I am doing well!",
+    "hi": GREETINGS,
+    "hello": GREETINGS,
+    "hey": GREETINGS,
+    "how are you": [
+        "I am doing well!",
+        "I'm great, thanks for asking!",
+        "Doing well! How about you?",
+    ],
 }
 
 
@@ -17,7 +29,11 @@ def clean_message(message):
 
 def get_response(message):
     message = clean_message(message)
-    return RESPONSES.get(message, "Sorry, I don't understand.")
+    replies = RESPONSES.get(message)
+    if not replies:
+        return "Sorry, I don't understand."
+
+    return random.choice(replies)
 
 
 print("Welcome to AI Chatbot!")
