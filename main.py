@@ -1,5 +1,12 @@
-def get_response(message):
+def clean_message(message):
     message = message.lower().strip()
+    message = message.rstrip("!?.")
+    message = " ".join(message.split())
+
+    return message
+
+def get_response(message):
+    message = clean_message(message)
 
     if message == "hello":
         return "Hello! How can I help you?"
