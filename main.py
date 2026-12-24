@@ -1,3 +1,12 @@
+GREETING = "Hello! How can I help you?"
+RESPONSES = {
+    "hi": GREETING,
+    "hello": GREETING,
+    "hey": GREETING,
+    "how are you": "I am doing well!",
+}
+
+
 def clean_message(message):
     message = message.lower().strip()
     message = message.rstrip("!?.")
@@ -5,17 +14,10 @@ def clean_message(message):
 
     return message
 
+
 def get_response(message):
     message = clean_message(message)
-
-    if message in ("hi", "hello", "hey"):
-        return "Hello! How can I help you?"
-
-    elif message == "how are you":
-        return "I am doing well!"
-
-    else:
-        return "Sorry, I don't understand."
+    return RESPONSES.get(message, "Sorry, I don't understand.")
 
 
 print("Welcome to AI Chatbot!")
