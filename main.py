@@ -8,7 +8,7 @@ def clean_message(message):
 def get_response(message):
     message = clean_message(message)
 
-    if message == "hello":
+    if message in ("hi", "hello", "hey"):
         return "Hello! How can I help you?"
 
     elif message == "how are you":
