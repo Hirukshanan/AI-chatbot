@@ -1,4 +1,5 @@
 import random
+import re
 
 
 GREETINGS = [
@@ -29,12 +30,14 @@ def clean_message(message):
 
 def get_response(message):
     message = clean_message(message)
-    replies = RESPONSES.get(message)
-    if not replies:
-        return "Sorry, I don't understand."
+    words = re.findall(r"\b\w+\b", message)
+    text = " " + " ".join(words) + " "
 
-    return random.choice(replies)
+    for key in sorted(RESPONSES, key=len, reverse=True):
+        if f" {key} " in text:
+            return random.choice(RESPONSES[key])
 
+    return "Sorry, I don't understand."
 
 print("Welcome to AI Chatbot!")
 
