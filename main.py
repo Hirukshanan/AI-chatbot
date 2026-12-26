@@ -2,21 +2,22 @@ import random
 import re
 
 
-GREETINGS = [
-    "Hello! How can I help you?",
-    "Hi there! What's on your mind?",
-    "Hey! What would you like to talk about?",
-]
-
-RESPONSES = {
-    "hi": GREETINGS,
-    "hello": GREETINGS,
-    "hey": GREETINGS,
-    "how are you": [
-        "I am doing well!",
-        "I'm great, thanks for asking!",
-        "Doing well! How about you?",
-    ],
+INTENTS = {
+    "greeting": {
+        "patterns": ["hi", "hello", "hey"],
+        "responses": [
+            "Hello!",
+            "Hi there!",
+            "Hey! How can I help you?"
+        ]
+    },
+    "wellbeing": {
+        "patterns": ["how are you", "how are things", "how is it going"],
+        "responses": [
+            "I'm doing well!",
+            "I'm great, thanks!"
+        ]
+    }
 }
 
 
@@ -28,25 +29,40 @@ def clean_message(message):
     return message
 
 
-def get_response(message):
+def detect_intent(message):
     message = clean_message(message)
     words = re.findall(r"\b\w+\b", message)
     text = " " + " ".join(words) + " "
 
-    for key in sorted(RESPONSES, key=len, reverse=True):
-        if f" {key} " in text:
-            return random.choice(RESPONSES[key])
+    best_intent = None
+    longest_pattern = ""
 
-    return "Sorry, I don't understand."
+    for intent_name, intent_data in INTENTS.items():
+        for pattern in intent_data["patterns"]:
+            if f" {pattern} " in text and len(pattern) > len(longest_pattern):
+                best_intent = intent_name
+                longest_pattern = pattern
 
-print("Welcome to AI Chatbot!")
+    return best_intent
 
-while True:
-    user_message = input("You: ")
 
-    if user_message.lower().strip() in ("exit", "quit"):
-        print("Bot: Goodbye!")
-        break
+def get_response(message):
+    intent = detect_intent(message)
+    if intent is None:
+        return "Sorry, I don't understand."
 
-    response = get_response(user_message)
-    print("Bot:", response)
+    return random.choice(INTENTS[intent]["responses"])
+
+
+if __name__ == "__main__":
+    print("Welcome to AI Chatbot!")
+
+    while True:
+        user_message = input("You: ")
+
+        if user_message.lower().strip() in ("exit", "quit"):
+            print("Bot: Goodbye!")
+            break
+
+        response = get_response(user_message)
+        print("Bot:", response)
