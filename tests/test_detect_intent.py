@@ -1,6 +1,6 @@
 import pytest
 
-from main import detect_intent
+from chatbot.intent_detector import detect_intent
 
 
 @pytest.mark.parametrize(

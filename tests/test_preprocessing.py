@@ -1,6 +1,6 @@
 import pytest
 
-from main import clean_message
+from chatbot.preprocessing import clean_message
 
 
 @pytest.mark.parametrize(
