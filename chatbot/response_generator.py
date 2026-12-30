@@ -5,7 +5,10 @@ from .intents import INTENTS
 
 
 def get_response(message):
-    intent = detect_intent(message)
+    return response_for_intent(detect_intent(message))
+
+
+def response_for_intent(intent):
     if intent is None:
         return "Sorry, I don't understand."
 

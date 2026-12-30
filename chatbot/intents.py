@@ -14,4 +14,9 @@ INTENTS = {
             "I'm great, thanks!",
         ],
     },
+    "goodbye": {
+        "patterns": ["bye", "goodbye", "see you later", "exit", "quit"],
+        "exact_match": True,
+        "responses": ["Goodbye!"],
+    },
 }
