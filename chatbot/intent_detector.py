@@ -15,6 +15,12 @@ def detect_intent(message):
     longest_pattern = ""
 
     for intent_name, intent_data in INTENTS.items():
+        # A question like "how do I say goodbye?" should keep the chat open.
+        if intent_data.get("exact_match"):
+            if message in intent_data["patterns"]:
+                return intent_name
+            continue
+
         for pattern in intent_data["patterns"]:
             if f" {pattern} " in text and len(pattern) > len(longest_pattern):
                 best_intent = intent_name

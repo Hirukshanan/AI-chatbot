@@ -9,6 +9,7 @@ from chatbot.response_generator import get_response
     [
         ("Hello!", "greeting"),
         ("Hey, how are you?", "wellbeing"),
+        ("bye!", "goodbye"),
     ],
 )
 def test_response_matches_intent(message, intent):

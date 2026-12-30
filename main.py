@@ -1,4 +1,5 @@
-from chatbot.response_generator import get_response
+from chatbot.intent_detector import detect_intent
+from chatbot.response_generator import response_for_intent
 
 
 def main():
@@ -6,13 +7,11 @@ def main():
 
     while True:
         user_message = input("You: ")
+        intent = detect_intent(user_message)
+        print("Bot:", response_for_intent(intent))
 
-        if user_message.lower().strip() in ("exit", "quit"):
-            print("Bot: Goodbye!")
+        if intent == "goodbye":
             break
-
-        response = get_response(user_message)
-        print("Bot:", response)
 
 
 if __name__ == "__main__":
