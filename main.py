@@ -1,17 +1,14 @@
-from chatbot.intent_detector import detect_intent
-from chatbot.response_generator import response_for_intent
+from chatbot.memory import ConversationMemory
+from chatbot.response_generator import get_response
 
 
 def main():
+    memory = ConversationMemory()
     print("Welcome to AI Chatbot!")
 
-    while True:
+    while not memory.ended:
         user_message = input("You: ")
-        intent = detect_intent(user_message)
-        print("Bot:", response_for_intent(intent))
-
-        if intent == "goodbye":
-            break
+        print("Bot:", get_response(user_message, memory))
 
 
 if __name__ == "__main__":

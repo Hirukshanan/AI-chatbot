@@ -5,7 +5,7 @@ from .preprocessing import clean_message
 
 
 def detect_intent(message):
-    """Return the intent with the longest matching phrase, or None."""
+    """Check introductions and exact matches before choosing the longest phrase."""
     message = clean_message(message)
     words = re.findall(r"\b\w+\b", message)
     # Match whole words so "hi" doesn't match inside "this".
@@ -15,6 +15,11 @@ def detect_intent(message):
     longest_pattern = ""
 
     for intent_name, intent_data in INTENTS.items():
+        if "prefix" in intent_data:
+            if intent_data["prefix"].match(message):
+                return intent_name
+            continue
+
         # A question like "how do I say goodbye?" should keep the chat open.
         if intent_data.get("exact_match"):
             if message in intent_data["patterns"]:
